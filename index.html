@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+	<meta charset="UTF-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+	<title>Làm người yêu tớ nhé?</title>
+	<style>
+		body {
+			background-color: #ffeef4;
+			text-align: center;
+			font-family: Arial, sans-serif;
+			margin: 0;
+			padding-top: 60px;
+			overflow: hidden;
+			height: 100vh;
+		}
+
+		h1 {
+			color: #c82356;
+		}
+
+		.tim {
+			position: relative;
+			width: 100px;
+			height: 100px;
+			background-color: #ff69b4;
+			transform: rotate(-45deg);
+			margin: 70px auto 50px;
+		}
+
+		.tim::before,
+		.tim::after {
+			content: "";
+			position: absolute;
+			width: 100px;
+			height: 100px;
+			background-color: #ff69b4;
+			border-radius: 50%;
+		}
+
+		.tim::before {
+			top: -50px;
+			left: 0;
+		}
+
+		.tim::after {
+			top: 0;
+			left: 50px;
+		}
+
+		.nut-bam {
+			display: flex;
+			justify-content: center;
+			gap: 16px;
+		}
+
+		button {
+			padding: 10px 24px;
+			font-size: 16px;
+			border: none;
+			border-radius: 999px;
+			cursor: pointer;
+			user-select: none;
+		}
+
+		#yes {
+			background-color: #c82356;
+			color: white;
+		}
+
+		#no {
+			background-color: #fff2d6;
+			color: #d97706;
+			transition: transform 0.2s ease;
+		}
+	</style>
+</head>
+<body>
+	<h1>Làm người yêu tớ nhé?</h1>
+	<div class="tim"></div>
+
+	<div class="nut-bam">
+		<button id="yes">Đồng ý</button>
+		<button id="no">Không</button>
+	</div>
+
+	<script>
+		const yesBtn = document.getElementById("yes");
+		const noBtn = document.getElementById("no");
+		const title = document.querySelector("h1");
+
+		let posX = 0;
+		let posY = 0;
+
+		yesBtn.addEventListener("click", () => {
+			title.textContent = "Yay! Tớ cũng thích cậu ❤️";
+			noBtn.style.display = "none";
+		});
+
+		noBtn.addEventListener("click", () => {
+			const rect = noBtn.getBoundingClientRect();
+			const padding = 20;
+
+			// Tính khoảng cách tối đa có thể dịch chuyển để nút luôn nằm trong màn hình
+			const minDx = -(rect.left - padding);
+			const maxDx = window.innerWidth - rect.right - padding;
+			const minDy = -(rect.top - padding);
+			const maxDy = window.innerHeight - rect.bottom - padding;
+
+			let dx = Math.floor(Math.random() * 240) - 120;
+			let dy = Math.floor(Math.random() * 180) - 90;
+
+			// Ép nút nhảy một đoạn đủ xa nếu random ra số quá nhỏ
+			if (Math.abs(dx) < 50) dx = dx >= 0 ? 70 : -70;
+			if (Math.abs(dy) < 40) dy = dy >= 0 ? 60 : -60;
+
+			    
+			dx = Math.max(minDx, Math.min(maxDx, dx));
+			dy = Math.max(minDy, Math.min(maxDy, dy));
+
+			posX += dx;
+			posY += dy;
+
+			noBtn.style.transform = `translate(${posX}px, ${posY}px)`;
+		});
+	</script>
+</body>
+</html>
